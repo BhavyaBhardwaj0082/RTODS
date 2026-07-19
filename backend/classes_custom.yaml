@@ -1,0 +1,17 @@
+# ============================================================
+# Custom class list
+# ------------------------------------------------------------
+# List the names of objects you want to detect that are NOT
+# already covered by the primary model (e.g. COCO's 80 classes).
+# Examples: a specific tool, a brand logo, a lab-specific part.
+#
+# This list is just documentation/bookkeeping for you - the
+# classes actually detected come from whatever model YOLOv8
+# was trained on (see train_custom.py). Keep this file in sync
+# with the classes you train into data/custom_dataset/.
+# ============================================================
+
+classes:
+  # - my_custom_tool
+  # - company_logo
+  # - lab_widget_v2

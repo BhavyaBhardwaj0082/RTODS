@@ -1,0 +1,59 @@
+# ============================================================
+# Real-Time Object Detection - Configuration
+# Change values here instead of editing code.
+# ============================================================
+
+server:
+  host: "0.0.0.0"    # 0.0.0.0 = reachable from other devices on your hotspot/Wi-Fi
+  port: 8000
+
+video_source:
+  # type: "webcam" | "ip_camera" | "thermal"
+  type: "webcam"
+
+  webcam:
+    device_index: 0        # 0 = default laptop webcam. Try 1, 2... if you have multiple cameras.
+
+  ip_camera:
+    # Used only when type = "ip_camera". Example RTSP/HTTP stream URL.
+    url: "rtsp://192.168.1.50:554/stream1"
+    protocol: "rtsp"       # "rtsp" | "http" | "webrtc" (webrtc not implemented yet)
+
+  thermal:
+    # Placeholder for a future thermal/IR camera. Not implemented yet.
+    device_index: 0
+
+  # Requested capture resolution. Actual camera may not support it exactly;
+  # OpenCV will fall back to the closest supported mode.
+  resolution:
+    width: 640
+    height: 480
+
+  target_fps: 30
+
+detection:
+  # Path to the primary (broad-coverage) model.
+  # Ships pointing at the standard COCO-pretrained yolov8n so the app runs
+  # today with zero training. Swap to a merged Open Images/Objects365 model
+  # later (see README) by changing only this path - no code changes needed.
+  primary_model: "models/yolov8n.pt"
+
+  # Optional fine-tuned model for classes not covered by the primary model
+  # (e.g. a specific tool, logo, or lab-specific object). Leave blank/None
+  # until you've run train_custom.py.
+  custom_model: null
+
+  # Which model(s) contribute to what's drawn/reported.
+  # "coco" = primary_model only | "custom" = custom_model only | "both"
+  active_class_set: "coco"
+
+  confidence_threshold: 0.45
+  iou_threshold: 0.45
+
+  # Device for inference: "cpu", "cuda", "cuda:0", or "mps" (Apple Silicon).
+  # "auto" picks GPU if available, otherwise CPU.
+  device: "auto"
+
+streaming:
+  # MJPEG frame quality (1-100). Lower = less bandwidth, more artifacts.
+  jpeg_quality: 80
